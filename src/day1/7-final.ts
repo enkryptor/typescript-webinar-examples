@@ -1,3 +1,4 @@
+
 function meh(a: number, b: string) {
   return a + b;
 }
@@ -22,12 +23,18 @@ interface User {
   lastSeen?: Coords;
 }
 
-function check(v: boolean) {}
-function locate(coords: Coords) {}
+function check(v: boolean | undefined) {
+  if (v) {}
+}
+function locate(coords: Coords | undefined) {
+  if (coords) {
+    // ...
+  }
+}
 
 function processUser(user: User) {
-    // check(user.isAdmin)
-    // locate(user.lastSeen)
+    check(user.isAdmin)
+    locate(user.lastSeen)
 }
 
 okay('test')

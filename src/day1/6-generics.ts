@@ -35,3 +35,30 @@ function doSomething<T>(item: T): T[] {
 
 const result1 = doSomething(123);    // number[]
 const result2 = doSomething('test'); // string[]
+
+
+// пример применения - класс-стек
+
+class Stack<T> {
+    private items: T[] = [];
+
+    push(item: T): void {
+        this.items.push(item);
+    }
+
+    pop(): T | undefined {
+        return this.items.pop();
+    }
+
+    peek(): T | undefined {
+        return this.items[this.items.length - 1];
+    }
+
+    isEmpty(): boolean {
+        return this.items.length === 0;
+    }
+
+    size(): number {
+        return this.items.length;
+    }
+}

@@ -4,17 +4,20 @@
     // File Layout
     "rootDir": "./src",
     "outDir": "./dist",
+    // "outFile": "./dist/scripts.js",
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "none",
+    "module": "esnext",
     "target": "esnext",
-    "types": [],
     "esModuleInterop": true,
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
+
+    // для фронтенд-кода могут понадобиться классы DOM-элементов:
+    "lib": ["esnext", "DOM"],
+
+    // Если же разрабатываем под Ноду, надо добавить её типы:
+    // npm install -D @types/node
+    "types": ["node"],
 
     // Other Outputs
     "sourceMap": false,
@@ -32,11 +35,19 @@
     // "noUnusedParameters": true,
     // "noFallthroughCasesInSwitch": true,
     // "noPropertyAccessFromIndexSignature": true,
+    // "baseUrl": "/src",
+
+    "paths": {
+      "@imports/*": ["./src/imports/*"]
+    },
+
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
 
     // Recommended Options
     "strict": true,
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
+    // "verbatimModuleSyntax": true, // явно указывать type ("import elision")
+    // "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
